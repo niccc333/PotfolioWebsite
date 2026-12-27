@@ -10,7 +10,6 @@ export default defineConfig({
         aboutMe: resolve(__dirname, "about-me/index.html"),
         contact: resolve(__dirname, "contact/index.html"),
         faces: resolve(__dirname, "faces/index.html"),
-        calendar: resolve(__dirname, "calendar/index.html"),
       },
     },
   },

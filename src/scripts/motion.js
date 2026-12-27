@@ -7,8 +7,10 @@ export function initReveals() {
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      entry.target.classList.add("is-in");
       observer.unobserve(entry.target);
+      // Hold a photo's entrance until it can be painted, so it never plays on an empty frame.
+      const photos = [...entry.target.querySelectorAll("img")].map((img) => img.decode());
+      Promise.allSettled(photos).then(() => entry.target.classList.add("is-in"));
     }
   });
   // Wait for the script font, so nothing is ever "written" in a fallback.
