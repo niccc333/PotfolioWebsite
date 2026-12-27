@@ -171,6 +171,10 @@ header > .site-nav {
   gap: 1.5rem;
 }
 
+.credits dt {
+  opacity: 0.55;
+}
+
 .line {
   display: block;
   overflow: hidden;
@@ -319,61 +323,84 @@ header > .site-nav {
   letter-spacing: -0.02em;
 }
 
-.shoot--aichatou .shoot__title {
-  grid-column: 1 / -1;
-  margin-bottom: 2vw;
+/* Aichatou and Pamplemousse Fluvog follow the mockup: a capitals title that fills the
+   width when it is "Pamplemousse Fluvog", photos in a level row, credits set tight. */
+.shoot--sheet {
+  container-type: inline-size;
+  column-gap: 0;
+  padding-bottom: 8vw;
 }
 
-.shoot--aichatou .shoot__a {
-  grid-column: 1 / span 5;
-  grid-row: 2;
+.shoot--sheet .shoot__title {
+  grid-row: 1;
+  margin-bottom: 0.6cqw;
+  font-size: 8.6cqw;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.shoot--sheet .credits {
+  gap: 0;
+  font-size: clamp(0.9rem, 1.25cqw, 1.5rem);
+  line-height: 1.15;
+}
+
+.shoot--sheet .credits div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.shoot--sheet .credits dt::after {
+  content: ":";
+}
+
+.shoot--sheet .credits dd {
+  text-align: right;
+}
+
+.shoot--aichatou {
+  grid-template-columns: 45.9% 1fr 45.9%;
+}
+
+.shoot--aichatou .shoot__title {
+  grid-column: 1 / -1;
 }
 
 .shoot--aichatou .shoot__b {
-  grid-column: 8 / span 5;
-  grid-row: 2;
-  margin-top: 14vw;
+  grid-column: 3;
 }
 
 .shoot--aichatou .credits {
-  grid-column: 8 / span 5;
-  grid-row: 2;
+  grid-column: 3;
+  grid-row: 1;
+  align-self: end;
+  justify-self: end;
+  width: max(22cqw, 17rem);
+  margin-bottom: 2.7cqw;
+}
+
+.shoot--fluvog {
+  grid-template-columns: 35.1% 31.4% 28.7%;
+  justify-content: space-between;
 }
 
 .shoot--fluvog .shoot__title {
   grid-column: 1 / -1;
-  grid-row: 1;
-  z-index: 1;
-  color: #fff;
-  mix-blend-mode: difference;
-  pointer-events: none;
-}
-
-.shoot--fluvog .line:last-child {
-  text-align: right;
-}
-
-.shoot--fluvog .shoot__a {
-  grid-column: 5 / span 4;
-  grid-row: 1 / span 2;
-  margin-top: 4vw;
-}
-
-.shoot--fluvog .shoot__b {
-  grid-column: 9 / span 4;
-  grid-row: 2 / span 2;
-  margin-top: 5vw;
 }
 
 .shoot--fluvog .credits {
-  grid-column: 1 / span 4;
-  grid-row: 2;
-  align-self: end;
+  padding-top: 0.5cqw;
+}
+
+/* The last row takes up the slack, so the credits stay right under the second photo. */
+.shoot--anastasia {
+  grid-template-rows: auto auto 1fr;
 }
 
 .shoot--anastasia .shoot__title {
-  grid-column: 1 / span 7;
-  font-size: clamp(2.2rem, 5vw, 6rem);
+  grid-column: 1 / span 6;
+  font-size: clamp(1.6rem, 3.2vw, 4rem);
   text-align: center;
 }
 
@@ -391,7 +418,7 @@ header > .site-nav {
 .shoot--anastasia .credits {
   grid-column: 8 / span 5;
   grid-row: 3;
-  align-self: end;
+  margin-top: 1rem;
 }
 
 /* ---------- home: personal shoots, run sideways when there is room ---------- */
@@ -481,10 +508,6 @@ header > .site-nav {
   gap: 0;
 }
 
-.film--pinned .credits dt {
-  opacity: 0.6;
-}
-
 /* ---------- faces: snowstorm ---------- */
 .snow {
   position: relative;
@@ -526,7 +549,6 @@ header > .site-nav {
   flex: 1 1 0;
   min-width: 0;
   overflow: hidden;
-  transition: flex-grow 1.1s var(--glide);
 }
 
 .triptych__panel img {
@@ -546,18 +568,11 @@ header > .site-nav {
   background: linear-gradient(transparent, rgb(0 0 0 / 0.7));
 }
 
-@media (hover: hover) {
-  .triptych__panel:hover {
-    flex-grow: 1.9;
-  }
-}
-
 .snow__meta {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: clamp(1.5rem, 3vw, 3.5rem) var(--edge) var(--space);
+  gap: clamp(0.75rem, 1.4vw, 1.75rem);
+  padding: clamp(0.5rem, 0.8vw, 1rem) var(--edge) var(--space);
 }
 
 /* ---------- faces: shows ---------- */
@@ -755,6 +770,98 @@ header > .site-nav {
   line-height: 1.3;
 }
 
+/* ---------- picture viewer ---------- */
+[data-view] {
+  cursor: pointer;
+}
+
+[data-view]:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -6px;
+  box-shadow: inset 0 0 0 6px #000;
+}
+
+.viewer {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+
+.viewer[open] {
+  display: grid;
+  place-items: center;
+}
+
+.viewer::backdrop {
+  background: #000;
+}
+
+.viewer__photo {
+  /* as large as the screen allows without cropping; --ratio is set per photo */
+  --bars: 6.5rem;
+  width: min(100vw, (100vh - var(--bars)) * var(--ratio));
+  width: min(100vw, (100svh - var(--bars)) * var(--ratio));
+  max-width: none;
+  aspect-ratio: var(--ratio);
+  object-fit: cover;
+}
+
+.viewer button {
+  position: absolute;
+  padding: 0.6rem var(--edge);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.5;
+}
+
+.viewer__close {
+  top: 0;
+  right: 0;
+}
+
+.viewer__previous {
+  bottom: 0;
+  left: 0;
+}
+
+.viewer__next {
+  right: 0;
+  bottom: 0;
+}
+
+.viewer button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-view],
+  .viewer button {
+    cursor: url("/web/cursor-lipstick.png") 26 2, pointer;
+  }
+}
+
+/* the photo grows out of its place on the page */
+::view-transition-group(viewed) {
+  animation-duration: 0.55s;
+  animation-timing-function: var(--glide);
+}
+
+.is-viewing::view-transition-old(root),
+.is-viewing::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
 /* ---------- page change: a flood of references ---------- */
 .flood {
   position: fixed;
@@ -884,10 +991,6 @@ header > .site-nav {
   .toc__list li:nth-child(5) { --i: 4; }
   .toc__list li:nth-child(6) { --i: 5; }
 
-  .triptych__panel img {
-    animation: settle 2.4s var(--glide) backwards;
-  }
-
   .scrap--rose,
   .scrap--fan,
   .contact__rose {
@@ -897,13 +1000,6 @@ header > .site-nav {
   .scrap--fan {
     animation-duration: 5s;
     animation-direction: alternate-reverse;
-  }
-}
-
-@keyframes settle {
-  from {
-    transform: scale(1.25);
-    filter: brightness(0);
   }
 }
 
@@ -1029,8 +1125,30 @@ header > .site-nav {
     margin-top: 0.5rem;
   }
 
-  .shoot--fluvog .shoot__title {
-    margin-bottom: -2.2rem;
+  .shoot--sheet {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .shoot--fluvog {
+    grid-template-columns: 35.1fr 31.4fr;
+  }
+
+  .shoot--sheet .shoot__a,
+  .shoot--sheet .shoot__b {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .shoot--sheet .credits {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    line-height: 1.35;
   }
 
   .shoot--anastasia .shoot__title {
@@ -1052,8 +1170,7 @@ header > .site-nav {
     min-height: 0;
   }
 
-  .triptych__panel,
-  .triptych__panel:hover {
+  .triptych__panel {
     flex: 1 1 50%;
     height: 72vw;
   }
