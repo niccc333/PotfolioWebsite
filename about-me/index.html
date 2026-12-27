@@ -4,65 +4,48 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sami Makeup Art — About Me</title>
+    <meta name="description" content="Samantha Graham is a makeup artist and creative based in Tiohtià:ke/Montréal." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Kapakana&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Amiri&family=Kapakana:wght@300..400&display=swap"
       rel="stylesheet"
     />
-    <link rel="icon" href="/loading screen/Subject.png" type="image/png" />
+    <link rel="icon" href="/web/favicon.png" type="image/png" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="stylesheet" href="/src/styles/base.css" />
     <script type="module" src="/src/main.js"></script>
   </head>
   <body class="about-page">
-    <nav class="site-nav site-nav--stacked font-serif">
+    <nav class="site-nav" aria-label="Primary">
       <a href="/">home</a>
-      <a href="/faces/">runaway</a>
+      <a href="/faces/">runway</a>
       <a href="/contact/">contact</a>
       <a href="/calendar/">calendar</a>
-      <a href="/about-me/">about me</a>
+      <a href="/about-me/" aria-current="page">about me</a>
     </nav>
 
-    <main class="about-collage">
-      <div class="about-collage__border-top" aria-hidden="true"></div>
-
-      <div class="about-collage__gallery" aria-hidden="true">
-        <img src="/loading screen/331f4124376621ac5dd48dbe4601fb89.jpg" alt="" />
-        <img src="/loading screen/3d15a709b70d712e5afd48cda4c659f4.jpg" alt="" />
-        <img src="/loading screen/72aeefc7df0321b932f37e92756a6712.jpg" alt="" />
-        <img src="/loading screen/7c0063db336f3fb3b7af549856a6843a.jpg" alt="" />
-        <img src="/loading screen/ca9598caab072ffaea1abc2fe5fa0f04.jpg" alt="" />
-        <img src="/loading screen/d3d0580283842278f5d58fcd73cc08f5.jpg" alt="" />
-        <img src="/loading screen/IMG_4433.JPG" alt="" />
-        <img src="/loading screen/IMG_4434.JPG" alt="" />
-        <img src="/loading screen/IMG_4435.JPG" alt="" />
-        <img src="/loading screen/IMG_4441.JPG" alt="" />
-        <img src="/loading screen/IMG_4443.JPG" alt="" />
-        <img src="/loading screen/IMG_4445.JPG" alt="" />
-        <img src="/loading screen/IMG_4446.JPG" alt="" />
-        <img src="/loading screen/IMG_4447.JPG" alt="" />
-        <img src="/loading screen/IMG_4449.JPG" alt="" />
-        <img src="/loading screen/IMG_4450.JPG" alt="" />
-        <img src="/loading screen/IMG_4455.JPG" alt="" />
-        <img src="/loading screen/pink kiwi.jpg" alt="" />
-        <img src="/loading screen/Subject.png" alt="" />
+    <main class="about">
+      <figure class="photo about__headshot" data-reveal>
+        <img src="/web/headshot.webp" width="1200" height="1600" alt="Samantha Graham in profile, with winged liner and a black and gold earring" />
+      </figure>
+      <h1 class="about__title font-cursive" data-write>Samantha Graham</h1>
+      <p class="about__bio" data-rise>
+        Sam is a Makeup Artist and creative based in Tiohtià:ke/Montréal,
+        studying Art History and Gender, Sexuality and Feminism, which is at the
+        core of her work. Her approach is to use makeup as a mode of character
+        building. With a focus on fashion and editorial, she is expanding her work
+        outside of makeup and into directing projects of her own. Outside of work,
+        she is a lover and collector of vintage fashion and makeup.
+      </p>
+      <div class="about__scraps" aria-hidden="true">
+        <img class="scrap scrap--mascara" src="/web/ref-03.webp" alt="" />
+        <img class="scrap scrap--doll" src="/web/ref-05.webp" alt="" />
+        <img class="scrap scrap--rose" src="/web/rose.webp" alt="" />
+        <img class="scrap scrap--fan" src="/web/fan.webp" alt="" />
       </div>
-
-      <div class="about-collage__panel">
-        <h1 class="about-collage__title font-cursive">Samantha Graham</h1>
-
-        <p class="about-collage__bio font-serif">
-          Sam is a Makeup Artist and creative based in Tiohtià:ke/Montréal,
-          studying Art History and Gender, Sexuality and Feminism, which is at
-          the core of her work. Her approach is to use makeup as a mode of
-          character building. With a focus on fashion and editorial, she is
-          expanding her work outside of makeup and into directing projects of
-          her own. Outside of work, she is a lover and collector of vintage
-          fashion and makeup.
-        </p>
-      </div>
-
-      <img class="about-collage__headshot" src="/decor/about-headshot.jpg" alt="Samantha Graham" />
-      <img class="about-collage__flourish" src="/decor/flourish-divider.png" alt="" />
     </main>
   </body>
 </html>

@@ -4,86 +4,112 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sami Makeup Art — Faces</title>
+    <meta name="description" content="Runway and backstage makeup by Samantha Graham: Snowstorm, Subcouture S03, Ecliptica and the Lasalle Fashion Show." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Kapakana&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Amiri&family=Kapakana:wght@300..400&display=swap"
       rel="stylesheet"
     />
-    <link rel="icon" href="/loading screen/Subject.png" type="image/png" />
+    <link rel="icon" href="/web/favicon.png" type="image/png" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="stylesheet" href="/src/styles/base.css" />
     <script type="module" src="/src/main.js"></script>
   </head>
   <body class="faces-page">
-    <header class="faces-hero">
-      <nav class="site-nav site-nav--stacked font-serif" aria-label="Primary">
+    <header class="snow">
+      <nav class="site-nav" aria-label="Primary">
         <a href="/">home</a>
-        <a href="/faces/">runaway</a>
+        <a href="/faces/" aria-current="page">runway</a>
         <a href="/contact/">contact</a>
         <a href="/calendar/">calendar</a>
         <a href="/about-me/">about me</a>
       </nav>
-      <a class="faces-hero__wordmark font-cursive" href="/">Faces by Sam</a>
-      <div class="faces-hero__row">
-        <figure class="faces-hero__item">
-          <img src="/Snowstorm1.JPG" alt="" />
-          <figcaption class="font-serif">@nahimmasaint</figcaption>
+      <p class="snow__wordmark font-cursive" data-write>Faces by Sam</p>
+      <div class="triptych">
+        <figure class="triptych__panel">
+          <img src="/web/snowstorm-1.webp" width="1066" height="1600" alt="Runway model with long violet hair and icy eye makeup" />
+          <figcaption>@nahimmasaint</figcaption>
         </figure>
-        <figure class="faces-hero__item">
-          <img src="/Snowstorm2.JPG" alt="" />
-          <figcaption class="font-serif">@forasterogenesis</figcaption>
+        <figure class="triptych__panel">
+          <img src="/web/snowstorm-2.webp" width="1360" height="1600" alt="Model in white walking a dark runway" />
+          <figcaption>@forasterogenesis</figcaption>
         </figure>
-        <figure class="faces-hero__item">
-          <img src="/Snowstorm3.JPG" alt="" />
-          <figcaption class="font-serif">@rduransigouin</figcaption>
+        <figure class="triptych__panel">
+          <img src="/web/snowstorm-3.webp" width="1280" height="1600" alt="Model in black leather framed by a carved doorway" />
+          <figcaption>@rduransigouin</figcaption>
         </figure>
-      </div>
-      <div class="faces-hero__meta">
-        <p class="faces-hero__date font-serif">03/2025</p>
-        <h1 class="faces-hero__title">Snowstorm</h1>
       </div>
     </header>
 
-    <main class="faces-main">
+    <main>
+      <div class="snow__meta">
+        <h1 class="show__title" data-lines>
+          <span class="line"><span>Snowstorm</span></span>
+        </h1>
+        <p data-rise>03/2025</p>
+      </div>
 
-      <section class="faces-show" id="gaba-collective">
-        <div class="faces-show__titles">
-          <h2 class="faces-show__title">GABA COLLECTIVE</h2>
-          <h2 class="faces-show__title">SUBCOUTURE S03</h2>
+      <section class="show show--gaba" id="gaba-collective">
+        <div class="show__head">
+          <h2 class="show__title" data-lines>
+            <span class="line"><span>Gaba Collective</span></span>
+            <span class="line"><span>Subcouture S03</span></span>
+          </h2>
+          <p data-rise>Thursday<br />Sept 18, 2025<br />19:00</p>
         </div>
-        <p class="faces-show__date font-serif">
-          Vendredi<br />18 Septembre 2025<br />19:00
-        </p>
-        <div class="faces-show__grid">
-          <img src="/SUBCOUTURE S031.jpeg" alt="" />
-          <img src="/SUBCOUTURE S032.jpeg" alt="" />
-          <img src="/SUBCOUTURE S033.JPG" alt="" />
-          <img src="/SUBCOUTURE S034.JPG" alt="" />
+        <div class="show__grid">
+          <figure class="photo" data-reveal>
+            <img src="/web/subcouture-1.webp" width="1036" height="1381" alt="Backstage portrait with soft blush and dark hair" loading="lazy" />
+          </figure>
+          <figure class="photo" data-reveal data-speed="-0.05">
+            <img src="/web/subcouture-2.webp" width="1200" height="1600" alt="Backstage portrait with bronze eyes and curly hair" loading="lazy" />
+          </figure>
+          <figure class="photo" data-reveal>
+            <img src="/web/subcouture-3.webp" width="1200" height="1600" alt="Backstage portrait with flushed cheeks and braided hair" loading="lazy" />
+          </figure>
+          <figure class="photo" data-reveal data-speed="-0.05">
+            <img src="/web/subcouture-4.webp" width="1200" height="1600" alt="Backstage portrait with warm brown eyes and long waves" loading="lazy" />
+          </figure>
         </div>
       </section>
 
-      <section class="faces-shoot faces-shoot--ecliptica" id="ecliptica">
-        <h2 class="faces-shoot__title">
-          Ecliptica <span class="faces-shoot__date font-serif">14.11.2025</span>
+      <section class="show show--ecliptica" id="ecliptica">
+        <h2 class="show__title show__title--over" data-lines>
+          <span class="line"><span>Ecliptica</span></span>
         </h2>
-        <div class="faces-shoot__pair">
-          <img src="/Ecliptica1.JPEG" alt="" />
-          <img src="/Ecliptica2.JPEG" alt="" />
+        <div class="show__pair">
+          <figure class="photo" data-reveal>
+            <img src="/web/ecliptica-1.webp" width="1200" height="1600" alt="Portrait in warm low light with glossy, glowing skin" loading="lazy" />
+          </figure>
+          <figure class="photo" data-reveal>
+            <img src="/web/ecliptica-2.webp" width="1200" height="1600" alt="Portrait with eyes closed, pink cheeks and hair in rollers" loading="lazy" />
+          </figure>
         </div>
+        <p class="show__date" data-rise>14.11.2025</p>
       </section>
 
-      <section class="faces-shoot faces-shoot--lasalle" id="lasalle">
-        <h2 class="faces-shoot__title faces-shoot__title--stacked">
-          Lasalle<br />Fashion<br />Show<br />2023
+      <section class="show show--lasalle" id="lasalle">
+        <h2 class="show__title" data-lines>
+          <span class="line"><span>Lasalle</span></span>
+          <span class="line"><span>Fashion</span></span>
+          <span class="line"><span>Show</span></span>
+          <span class="line"><span>2023</span></span>
         </h2>
-        <img class="faces-shoot__single" src="/LassalleFashionShow2023.png" alt="" />
+        <figure class="photo" data-reveal>
+          <img src="/web/lasalle.webp" width="1146" height="1600" alt="Model with a blunt blue-black bob and bleached brows" loading="lazy" />
+        </figure>
       </section>
     </main>
 
     <footer class="site-footer">
-      <a class="wordmark font-cursive" href="/">Sami Makeup Art</a>
-      <nav class="site-nav font-serif">
+      <a class="site-footer__wordmark font-cursive" href="/" data-write>Sami Makeup Art</a>
+      <a class="site-footer__email" href="mailto:Samimuart@gmail.com">Samimuart@gmail.com</a>
+      <nav class="site-nav" aria-label="Footer">
         <a href="/">home</a>
-        <a href="/faces/">runaway</a>
+        <a href="/faces/" aria-current="page">runway</a>
         <a href="/contact/">contact</a>
         <a href="/calendar/">calendar</a>
         <a href="/about-me/">about me</a>

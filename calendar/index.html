@@ -4,26 +4,32 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sami Makeup Art — Calendar</title>
+    <meta name="description" content="The Sami Makeup Art calendar is a work in progress." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Kapakana&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Amiri&family=Kapakana:wght@300..400&display=swap"
       rel="stylesheet"
     />
-    <link rel="icon" href="/loading screen/Subject.png" type="image/png" />
+    <link rel="icon" href="/web/favicon.png" type="image/png" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="stylesheet" href="/src/styles/base.css" />
     <script type="module" src="/src/main.js"></script>
   </head>
   <body class="wip-page">
-    <nav class="site-nav site-nav--stacked font-serif">
+    <nav class="site-nav" aria-label="Primary">
       <a href="/">home</a>
-      <a href="/faces/">runaway</a>
+      <a href="/faces/">runway</a>
       <a href="/contact/">contact</a>
-      <a href="/calendar/">calendar</a>
+      <a href="/calendar/" aria-current="page">calendar</a>
       <a href="/about-me/">about me</a>
     </nav>
 
-    <main class="wip-main">
-      <h1 class="font-cursive">work in progress</h1>
+    <main class="wip">
+      <img class="wip__rose" src="/web/rose.webp" width="797" height="1000" alt="" />
+      <h1 class="wip__title font-cursive" data-write>work in progress</h1>
     </main>
   </body>
 </html>
