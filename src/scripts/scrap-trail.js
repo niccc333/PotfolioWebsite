@@ -3,10 +3,15 @@ import { references, shuffle } from "./references.js";
 const STEP = 130; // px of pointer travel between scraps
 const LIFE = 1100; // ms
 
-/** On the about page, moving the pointer scatters reference images that fade away. */
+/** On the about page, moving the pointer over the headshot scatters reference images that fade away. */
 export function initScrapTrail() {
-  const layer = document.querySelector(".about__scraps");
-  if (!layer || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const headshot = document.querySelector(".about__headshot");
+  if (!headshot || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  const layer = document.createElement("div");
+  layer.className = "about__trail";
+  layer.setAttribute("aria-hidden", "true");
+  headshot.after(layer);
 
   const pictures = shuffle(references).map((src) => {
     const img = new Image();
@@ -16,7 +21,8 @@ export function initScrapTrail() {
   let next = 0;
   let last = null;
 
-  addEventListener("pointermove", ({ clientX: x, clientY: y }) => {
+  headshot.addEventListener("pointerleave", () => (last = null));
+  headshot.addEventListener("pointermove", ({ clientX: x, clientY: y }) => {
     if (last && Math.hypot(x - last.x, y - last.y) < STEP) return;
     const first = !last;
     last = { x, y };

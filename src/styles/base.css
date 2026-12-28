@@ -580,6 +580,11 @@ header > .site-nav {
   padding: 0 var(--edge) var(--space);
 }
 
+/* the footer brings its own space */
+.show:last-child {
+  padding-bottom: 0;
+}
+
 .show__head {
   display: flex;
   align-items: end;
@@ -623,18 +628,6 @@ header > .site-nav {
 .show__date {
   margin-top: 1rem;
   text-align: center;
-}
-
-.show--lasalle {
-  display: grid;
-  grid-template-columns: 1fr 42%;
-  align-items: start;
-  padding-bottom: 0;
-}
-
-.show--lasalle .show__title {
-  position: sticky;
-  top: 12vh;
 }
 
 /* ---------- about me ---------- */
@@ -681,6 +674,15 @@ header > .site-nav {
   margin: 3vh 4vw 38vh var(--edge);
   font-size: clamp(1.05rem, 1.3vw, 1.45rem);
   line-height: 1.6;
+}
+
+/* the trail is cropped to the headshot, so it never reaches the text */
+.about__trail {
+  position: absolute;
+  inset: 0 0 0 55%;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 .about__scraps {
@@ -915,35 +917,6 @@ header > .site-nav {
     transition: clip-path 2.2s cubic-bezier(0.45, 0.05, 0.25, 1) 0.15s;
   }
 
-  .js [data-reveal] img {
-    clip-path: inset(100% 0 0);
-    transform: scale(1.18);
-  }
-
-  .js [data-reveal].is-in img {
-    clip-path: inset(0);
-    transform: none;
-    transition:
-      clip-path 1.3s var(--glide) var(--delay, 0s),
-      transform 1.9s var(--glide) var(--delay, 0s),
-      scale 1.4s var(--glide);
-  }
-
-  .hero__make,
-  .show__grid .photo:nth-child(2),
-  .show__pair .photo:nth-child(2) {
-    --delay: 0.12s;
-  }
-
-  .hero__studio,
-  .show__grid .photo:nth-child(3) {
-    --delay: 0.24s;
-  }
-
-  .show__grid .photo:nth-child(4) {
-    --delay: 0.36s;
-  }
-
   .js [data-lines] .line > span {
     transform: translateY(125%);
   }
@@ -975,21 +948,6 @@ header > .site-nav {
       opacity 1.2s ease 0.35s,
       background-size 0.5s var(--glide);
   }
-
-  .js [data-stagger] .toc__thumb {
-    clip-path: inset(0 0 100%);
-  }
-
-  .js [data-stagger].is-in .toc__thumb {
-    clip-path: inset(0);
-    transition: clip-path 1.1s var(--glide) calc(var(--i, 0) * 0.08s + 0.3s);
-  }
-
-  .toc__list li:nth-child(2) { --i: 1; }
-  .toc__list li:nth-child(3) { --i: 2; }
-  .toc__list li:nth-child(4) { --i: 3; }
-  .toc__list li:nth-child(5) { --i: 4; }
-  .toc__list li:nth-child(6) { --i: 5; }
 
   .scrap--rose,
   .scrap--fan,
@@ -1194,10 +1152,6 @@ header > .site-nav {
     width: 100%;
   }
 
-  .show--lasalle {
-    grid-template-columns: 1fr 56%;
-  }
-
   .about {
     display: block;
     padding-bottom: 62vw;
@@ -1206,6 +1160,11 @@ header > .site-nav {
   .about__headshot {
     position: relative;
     inset: auto;
+    height: 118vw;
+  }
+
+  .about__trail {
+    inset: 0 0 auto;
     height: 118vw;
   }
 

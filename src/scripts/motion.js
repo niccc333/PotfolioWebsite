@@ -1,5 +1,4 @@
-const REVEAL =
-  "[data-reveal], [data-write], [data-lines], [data-rise], [data-stagger]";
+const REVEAL = "[data-write], [data-lines], [data-rise]";
 
 /** Adds .is-in the first time an element scrolls into view; the CSS does the rest. */
 export function initReveals() {
@@ -8,9 +7,7 @@ export function initReveals() {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       observer.unobserve(entry.target);
-      // Hold a photo's entrance until it can be painted, so it never plays on an empty frame.
-      const photos = [...entry.target.querySelectorAll("img")].map((img) => img.decode());
-      Promise.allSettled(photos).then(() => entry.target.classList.add("is-in"));
+      entry.target.classList.add("is-in");
     }
   });
   // Wait for the script font, so nothing is ever "written" in a fallback.
