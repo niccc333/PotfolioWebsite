@@ -2,3 +2,13 @@ node_modules
 dist
 .DS_Store
 *.log
+
+# Private: these stay on this computer, never on GitHub or the website.
+# In Assets, only the resized photos in Assets/web are public.
+/Assets/*
+!/Assets/web/
+/websiteplan.md
+*.pdf
+*.heic
+.env*
+.vercel
