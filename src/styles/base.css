@@ -653,6 +653,7 @@ header > .site-nav {
 .about__headshot img {
   height: 100%;
   object-fit: cover;
+  object-position: 85% 50%; /* the face is right of centre, so narrow crops must follow it */
 }
 
 .about__title {
@@ -1172,6 +1173,7 @@ header > .site-nav {
     position: relative;
     margin-top: -1.35em;
     font-size: 15vw;
+    mix-blend-mode: normal; /* entirely on the photo here, and inverting fades into the grey shirt */
   }
 
   .about__bio {
