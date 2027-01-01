@@ -244,8 +244,8 @@ header > .site-nav {
   position: absolute;
   top: 66%;
   left: calc(50% - 42 * var(--u));
-  font-size: clamp(1.1rem, 3.4 * var(--u), 4rem);
-  font-weight: 400;
+  font-size: clamp(1.1rem, 2.3 * var(--u), 3rem);
+  line-height: 1.2;
 }
 
 /* ---------- home: table of contents ---------- */
@@ -1046,7 +1046,7 @@ header > .site-nav {
     top: calc(128 * var(--u));
     left: var(--edge);
     width: 40%;
-    font-size: calc(7 * var(--u));
+    font-size: max(1rem, 5.4 * var(--u));
   }
 
   .toc__list {
