@@ -1,5 +1,17 @@
 @import "lenis/dist/lenis.css";
 
+/* ---------- fonts ---------- */
+/* Burgues Script, by Alejandro Paul (Sudtipos) */
+@font-face {
+  font-family: "Burgues Script";
+  src: url("/fonts/burgues-script.woff2") format("woff2");
+  font-display: block;
+  /* Windows and Mac read different heights from the file; this gives both the same ones */
+  ascent-override: 67%;
+  descent-override: 33%;
+  line-gap-override: 0%;
+}
+
 /* ---------- reset ---------- */
 *,
 *::before,
@@ -40,7 +52,7 @@ h2 {
   --paper: #fff;
   --ink: #000;
   --petal: #f4b6cf; /* the pink of the rose */
-  --font-cursive: "Kapakana", cursive;
+  --font-cursive: "Burgues Script", cursive;
   --font-serif: "Amiri", serif;
   --edge: clamp(1.25rem, 4.5vw, 5.5rem);
   --space: clamp(6rem, 15vw, 16rem);
@@ -73,8 +85,18 @@ body {
 
 .font-cursive {
   font-family: var(--font-cursive);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1;
+  word-spacing: 0.35em; /* the swirls reach into the gap */
+  font-feature-settings: "calt"; /* the font's swirls: a loop or tail on nearly every letter */
+}
+
+/* With the swirls on, the font's S reads as a 3, so these use the alternate one. */
+.hero__wordmark::first-letter,
+.site-footer__wordmark::first-letter,
+.about__title::first-letter,
+.snow__wordmark {
+  font-feature-settings: "calt", "salt";
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -134,7 +156,7 @@ header > .site-nav {
 }
 
 .site-footer__wordmark {
-  font-size: clamp(3rem, 7vw, 8rem);
+  font-size: clamp(2.2rem, 5vw, 5.75rem);
   white-space: nowrap;
 }
 
@@ -230,12 +252,12 @@ header > .site-nav {
 
 .hero__wordmark {
   position: absolute;
-  top: 5.5%;
+  top: max(5.5% + 2.9vw, 0.6em); /* the swirl over Art rises half an em above the line */
   left: calc(var(--edge) * 0.8);
   z-index: 3;
   color: #fff;
   mix-blend-mode: difference;
-  font-size: 13.4vw;
+  font-size: 8.9vw;
   white-space: nowrap;
   pointer-events: none;
 }
@@ -256,9 +278,10 @@ header > .site-nav {
 .toc__title {
   position: relative;
   z-index: 1;
-  font-size: 17vw;
+  font-size: 11.2vw;
   line-height: 0.9;
   text-align: center;
+  text-indent: 0.64em; /* centres the ink: the first t's swirl reaches further out than the s does */
   white-space: nowrap;
   color: #fff;
   mix-blend-mode: difference;
@@ -269,7 +292,7 @@ header > .site-nav {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: clamp(1rem, 3vw, 4rem);
-  margin-top: -5vw;
+  margin-top: -3.5vw;
   list-style: none;
 }
 
@@ -529,10 +552,10 @@ header > .site-nav {
 
 .snow__wordmark {
   position: absolute;
-  top: clamp(1rem, 2vw, 2rem);
+  top: max(1.5rem, 4.3vw);
   left: calc(var(--edge) * 0.8);
   z-index: 3;
-  font-size: 14vw;
+  font-size: 10.8vw;
   white-space: nowrap;
   pointer-events: none;
 }
@@ -660,11 +683,11 @@ header > .site-nav {
   grid-column: 1 / -1;
   z-index: 3;
   justify-self: start;
-  margin-top: 11vh;
+  margin-top: calc(11vh + 2.2vw);
   padding-left: var(--edge);
   color: #fff;
   mix-blend-mode: difference;
-  font-size: 11.5vw;
+  font-size: 8.4vw;
   white-space: nowrap;
   pointer-events: none;
 }
@@ -672,7 +695,7 @@ header > .site-nav {
 .about__bio {
   z-index: 3;
   max-width: 33em;
-  margin: 3vh 4vw 38vh var(--edge);
+  margin: 4vh 4vw 38vh var(--edge);
   font-size: clamp(1.05rem, 1.3vw, 1.45rem);
   line-height: 1.6;
 }
@@ -756,9 +779,10 @@ header > .site-nav {
 }
 
 .contact__title {
+  margin-left: -0.32em; /* centres the ink: the t's swirl reaches further right than the C does left */
   color: #fff;
   mix-blend-mode: difference;
-  font-size: 27vw;
+  font-size: min(18vw, 32vh); /* the swirls need height as well as width */
   white-space: nowrap;
 }
 
@@ -910,11 +934,11 @@ header > .site-nav {
   /* Entrances start hidden only when scripts run, so nothing can stay hidden without them. */
   /* The 0.5% left showing lets the IntersectionObserver see the element. */
   .js [data-write] {
-    clip-path: inset(-40% 99.5% -40% -10%);
+    clip-path: inset(-60% 99.5% -40% -30%);
   }
 
   .js [data-write].is-in {
-    clip-path: inset(-40% -10% -40% -10%);
+    clip-path: inset(-60% -40% -40% -30%);
     transition: clip-path 2.2s cubic-bezier(0.45, 0.05, 0.25, 1) 0.15s;
   }
 
@@ -973,11 +997,6 @@ header > .site-nav {
 
 /* ---------- small screens ---------- */
 @media (max-width: 760px) {
-  /* the hairline weight is too faint at these sizes */
-  .font-cursive {
-    font-weight: 400;
-  }
-
   body > .site-nav,
   header > .site-nav {
     left: var(--edge);
@@ -996,7 +1015,7 @@ header > .site-nav {
   }
 
   .site-footer__wordmark {
-    font-size: 14vw;
+    font-size: 9.6vw;
   }
 
   .site-footer .site-nav {
@@ -1038,8 +1057,8 @@ header > .site-nav {
   }
 
   .hero__wordmark {
-    top: -1vw;
-    font-size: 17vw;
+    top: calc(0.52em - 0.75rem); /* hangs the swirl over Art just under the menu */
+    font-size: 9.9vw;
   }
 
   .hero__tagline {
@@ -1052,7 +1071,7 @@ header > .site-nav {
   .toc__list {
     grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem 0.9rem;
-    margin-top: -4vw;
+    margin-top: -2.5vw;
   }
 
   .toc__label {
@@ -1115,8 +1134,8 @@ header > .site-nav {
   }
 
   .snow__wordmark {
-    top: 3.75rem;
-    font-size: 19vw;
+    top: calc(3.75rem + 2.3vw);
+    font-size: 13.6vw;
   }
 
   .snow::before {
@@ -1171,8 +1190,8 @@ header > .site-nav {
 
   .about__title {
     position: relative;
-    margin-top: -1.35em;
-    font-size: 15vw;
+    margin-top: -1.5em;
+    font-size: 10.6vw;
     mix-blend-mode: normal; /* entirely on the photo here, and inverting fades into the grey shirt */
   }
 
@@ -1210,7 +1229,7 @@ header > .site-nav {
   }
 
   .contact__title {
-    font-size: 38vw;
+    font-size: min(19vw, 32vh);
   }
 
   .contact__details {

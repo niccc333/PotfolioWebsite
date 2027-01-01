@@ -12,7 +12,7 @@ export function initReveals() {
   });
   // Wait for the script font, so nothing is ever "written" in a fallback.
   const font = Promise.race([
-    document.fonts.load('300 1em "Kapakana"').catch(() => {}),
+    document.fonts.load('1em "Burgues Script"').catch(() => {}),
     new Promise((resolve) => setTimeout(resolve, 1200)),
   ]);
   font.then(() => document.querySelectorAll(REVEAL).forEach((el) => observer.observe(el)));

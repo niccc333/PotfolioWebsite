@@ -4,9 +4,10 @@ dist
 *.log
 
 # Private: these stay on this computer, never on GitHub or the website.
-# In Assets, only the resized photos in Assets/web are public.
+# In Assets, only the resized photos in Assets/web and the font in Assets/fonts are public.
 /Assets/*
 !/Assets/web/
+!/Assets/fonts/
 /websiteplan.md
 *.pdf
 *.heic
