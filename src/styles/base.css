@@ -91,6 +91,9 @@ body {
   font-feature-settings: "calt"; /* the font's swirls: a loop or tail on nearly every letter */
 }
 
+/* Safari trims blended text at the sides of its box, so each heading with mix-blend-mode
+   below is made wide enough to hold its swirls. */
+
 /* With the swirls on, the font's S reads as a 3, so these use the alternate one. */
 .hero__wordmark::first-letter,
 .site-footer__wordmark::first-letter,
@@ -255,6 +258,8 @@ header > .site-nav {
   top: max(5.5% + 2.9vw, 0.6em); /* the swirl over Art rises half an em above the line */
   left: calc(var(--edge) * 0.8);
   z-index: 3;
+  margin-left: -0.2em;
+  padding-inline: 0.2em 1.15em;
   color: #fff;
   mix-blend-mode: difference;
   font-size: 8.9vw;
@@ -278,6 +283,7 @@ header > .site-nav {
 .toc__title {
   position: relative;
   z-index: 1;
+  margin-inline: calc(var(--edge) * -1);
   font-size: 11.2vw;
   line-height: 0.9;
   text-align: center;
@@ -684,7 +690,7 @@ header > .site-nav {
   z-index: 3;
   justify-self: start;
   margin-top: calc(11vh + 2.2vw);
-  padding-left: var(--edge);
+  padding-inline: var(--edge) 0.45em;
   color: #fff;
   mix-blend-mode: difference;
   font-size: 8.4vw;
@@ -779,7 +785,7 @@ header > .site-nav {
 }
 
 .contact__title {
-  margin-left: -0.32em; /* centres the ink: the t's swirl reaches further right than the C does left */
+  padding-inline: 0.8em 1.12em; /* uneven, to centre the ink: the t's swirl reaches further than the C's */
   color: #fff;
   mix-blend-mode: difference;
   font-size: min(18vw, 32vh); /* the swirls need height as well as width */
